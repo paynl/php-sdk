@@ -16,7 +16,6 @@ $config->setPassword($_REQUEST['password'] ?? '');
 $transactionId = $_REQUEST['pay_order_id'] ?? exit('pay_order_id expected');
 
 $orderApproveRequest = new OrderUpdateRequest($transactionId);
-$orderApproveRequest->setDescription('desc12345');
 $orderApproveRequest->setReference('12345');
 
 try {
