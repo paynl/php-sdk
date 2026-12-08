@@ -214,6 +214,8 @@ class Exchange
      */
     public function getPayLoad(bool $signed = false)
     {
+        $signed = $signed || $this->isSignExchange();
+
         if (!$signed && !empty($this->payload)) {
             # Payload already initilized, then return payload.
             return $this->payload;
