@@ -51,7 +51,7 @@ class TerminalsBrowseRequest extends RequestData
     }
 
     /**
-     * @return array|null[]
+     * @return array<string, string>
      */
     public function getPathParameters(): array
     {
