@@ -27,9 +27,13 @@ class OrderStatusRequest extends RequestData
 
     /**
      * @param string $orderId
+     * @throws PayException
      */
     public function __construct(string $orderId)
     {
+        if (!Misc::isPayOrderId($orderId)) {
+            throw new PayException('Invalid Pay. order ID.', Misc::ERROR_INVALID_PAY_ORDER_ID, 0);
+        }
         $this->orderId = $orderId;
         parent::__construct('OrderStatus', '/orders/%transactionId%/status', RequestInterface::METHOD_GET);
     }

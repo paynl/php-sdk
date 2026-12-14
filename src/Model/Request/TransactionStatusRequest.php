@@ -10,6 +10,7 @@ use PayNL\Sdk\Request\RequestData;
 use PayNL\Sdk\Model\Pay\PayOrder;
 use PayNL\Sdk\Request\RequestInterface;
 use PayNL\Sdk\Helpers\StaticCacheTrait;
+use PayNL\Sdk\Util\Misc;
 use PayNL\Sdk\Util\PayCache;
 
 /**
@@ -26,9 +27,13 @@ class TransactionStatusRequest extends RequestData
 
     /**
      * @param string $orderId
+     * @throws PayException
      */
     public function __construct(string $orderId)
     {
+        if (!Misc::isPayOrderId($orderId)) {
+            throw new PayException('Invalid Pay. order ID.', Misc::ERROR_INVALID_PAY_ORDER_ID, 0);
+        }
         $this->orderId = $orderId;
         parent::__construct('TransactionStatus', '/transactions/%transactionId%', RequestInterface::METHOD_GET);
     }
