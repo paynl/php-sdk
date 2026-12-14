@@ -13,7 +13,7 @@ class OrderStatusRequestTest extends TestCase
      */
     public function testConstructorInitializesCorrectly(): void
     {
-        $orderId = '12345';
+        $orderId = '3729920694Xb647c';
         $request = new OrderStatusRequest($orderId);
         $this->assertEquals(['transactionId' => $orderId], $request->getPathParameters());
     }
@@ -23,7 +23,7 @@ class OrderStatusRequestTest extends TestCase
      */
     public function testGetPathParameters(): void
     {
-        $orderId = '67890';
+        $orderId = '50806105020X3481';
         $request = new OrderStatusRequest($orderId);
 
         $expected = ['transactionId' => $orderId];
@@ -35,7 +35,7 @@ class OrderStatusRequestTest extends TestCase
      */
     public function testGetBodyParametersReturnsEmptyArray(): void
     {
-        $orderId = '67890';
+        $orderId = '50806105020X3481';
         $request = new OrderStatusRequest($orderId);
 
         $this->assertEquals([], $request->getBodyParameters());
@@ -48,7 +48,7 @@ class OrderStatusRequestTest extends TestCase
      */
     public function testStartReturnsPayOrder(): void
     {
-        $orderId = '12345';
+        $orderId = '3729920694Xb647c';
 
         $mockPayOrder = $this->createMock(PayOrder::class);
 

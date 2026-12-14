@@ -352,9 +352,6 @@ class Exchange
             $payOrder->setStatusCodeName(PayStatus::PENDING, 'PENDING');
         } else {
             $payOrderId = $payload->getPayOrderId();
-            if (empty($payOrderId)) {
-                throw new Exception('Missing pay order id in payload');
-            }
 
             $action = $this->getAction();
 
