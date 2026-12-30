@@ -13,14 +13,33 @@ use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Request as GuzzleRequest;
 use GuzzleHttp\Psr7\Response as GuzzleResponse;
+use PayNL\Sdk\Exception\InvalidArgumentException;
 use PayNL\Sdk\Request\Request;
 use PayNL\Sdk\Response\Response;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface as HttpRequestInterface;
 use Psr\Http\Message\ResponseInterface as HttpResponseInterface;
 
 class AbstractRequestExecuteTest extends TestCase
 {
+    public function testPathParameterStaysInOneSegment(): void
+    {
+        $request = new Request('/orders/%transactionId%/abort');
+        $request->setParams(['transactionId' => 'A/B?x=1#%2F', 'filter' => 'a b']);
+
+        self::assertSame('/orders/A%2FB%3Fx%3D1%23%252F/abort?filter=a+b', $request->getUri());
+    }
+
+    #[TestWith([''])]
+    #[TestWith(['.'])]
+    #[TestWith(['..'])]
+    public function testRejectsEmptyAndDotSegments(string $id): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        (new Request('/terminals/%terminalCode%'))->setParams(['terminalCode' => $id]);
+    }
+
     public function testExecuteUsesClientBaseUriWithOverriddenApplyClient(): void
     {
         $mock = new MockHandler([
