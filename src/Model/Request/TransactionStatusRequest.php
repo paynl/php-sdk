@@ -71,7 +71,7 @@ class TransactionStatusRequest extends RequestData
                 return $this->getStaticCacheValue($cacheKey);
             }
 
-            $result = (new PayCache())->get($cacheKey, function () {
+            $result = (new PayCache(secret: $this->config->getPassword()))->get($cacheKey, function () {
                 return parent::start();
             }, 3); // 3 seconds file caching
         } else {
