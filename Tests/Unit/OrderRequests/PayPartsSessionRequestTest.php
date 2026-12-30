@@ -273,7 +273,9 @@ final class PayPartsSessionRequestTest extends TestCase
 
     public function testSessionIdIsEncodedAsOneSegment(): void
     {
-        self::assertSame(['sessionId' => 'abc%2Fdef%3Ftest%3D1'],
-            (new PayPartsSessionGetRequest())->setSessionId('abc/def?test=1')->getPathParameters());
+        $config = $this->config([new Response(200, [], '{"sessionId":"abc/def?test=1"}')]);
+        (new PayPartsSessionGetRequest())->setConfig($config)->setSessionId('abc/def?test=1')->start();
+
+        self::assertSame('/v1/session/abc%2Fdef%3Ftest%3D1', $this->history[0]['request']->getUri()->getPath());
     }
 }

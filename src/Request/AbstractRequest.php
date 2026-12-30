@@ -157,6 +157,7 @@ abstract class AbstractRequest implements
 
     /**
      * @param array $params
+     * @throws InvalidArgumentException For invalid placeholder values or empty or dot path segments.
      * @return $this
      */
     public function setParams(array $params): self
@@ -165,12 +166,20 @@ abstract class AbstractRequest implements
 
         $queryParams = [];
         $uri = $this->getUri();
+        $path = explode('?', $uri, 2)[0];
 
         foreach ($params as $key => $value) {
             $placeholder = "%{$key}%";
 
-            if (strpos($uri, $placeholder) !== false) {
-                $uri = str_replace($placeholder, $value, $uri);
+            if (str_contains($uri, $placeholder)) {
+                if (!is_string($value) && !is_int($value)) {
+                    throw new InvalidArgumentException("Invalid URI parameter: {$key}");
+                }
+                $value = (string)$value;
+                if (str_contains($path, $placeholder) && in_array(trim($value), ['', '.', '..'], true)) {
+                    throw new InvalidArgumentException("Invalid path segment: {$key}");
+                }
+                $uri = str_replace($placeholder, rawurlencode($value), $uri);
             } else {
                 $queryParams[$key] = $value;
             }

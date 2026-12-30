@@ -82,7 +82,11 @@ Detailed SDK usage examples can be found in this repository and in the official 
 
 ## Examples & Recipes
 
-The Pay. PHP SDK includes practical [examples](https://github.com/paynl/SDK-PHP/blob/main/samples) for common use cases, such as:
+The [examples](https://github.com/paynl/php-sdk/tree/main/samples) are for local development only and are excluded from distribution archives. If you install from source, keep `samples/` outside the public web root.
+
+When adapting an example, use the SDK's default API endpoint or configure a trusted endpoint on the server. Never take `core` from an HTTP request. Escape dynamic values before displaying them in HTML.
+
+The examples cover common use cases such as:
 * Starting a payment
 * Handling exchange URLs (webhooks)
 * Retrieving transaction details

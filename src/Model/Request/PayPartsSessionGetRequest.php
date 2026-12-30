@@ -52,7 +52,7 @@ class PayPartsSessionGetRequest extends RequestData
     }
 
     /**
-     * Encode the session ID as a single URL path segment.
+     * Return the session ID for the request path.
      * @return array
      * @throws PayException
      */
@@ -61,7 +61,7 @@ class PayPartsSessionGetRequest extends RequestData
         if ($this->sessionId === '') {
             throw new PayException('Required param `sessionId` is empty', 0, 0);
         }
-        return ['sessionId' => rawurlencode($this->sessionId)];
+        return ['sessionId' => $this->sessionId];
     }
 
     /**

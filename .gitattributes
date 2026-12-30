@@ -9,3 +9,5 @@
 *.gif binary
 *.tiff binary
 *.ico binary
+
+/samples export-ignore

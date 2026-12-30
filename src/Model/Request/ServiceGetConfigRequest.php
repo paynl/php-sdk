@@ -64,7 +64,7 @@ class ServiceGetConfigRequest extends RequestData
         }
 
         $cacheKey = 'service_getconfig_' . md5(json_encode([$this->config->getUsername(), $this->config->getPassword(), $this->serviceId, $ttl]));
-        return (new PayCache())->get($cacheKey, function () {
+        return (new PayCache(secret: $this->config->getPassword()))->get($cacheKey, function () {
             return $this->startAPI();
         }, $ttl);
     }

@@ -74,7 +74,7 @@ class OrderStatusRequest extends RequestData
                 return $this->getStaticCacheValue($cacheKey);
             }
 
-            $result = (new PayCache())->get($cacheKey, function () {
+            $result = (new PayCache(secret: $this->config->getPassword()))->get($cacheKey, function () {
                 return parent::start();
             }, 1); // 1 second file caching
         } else {
